@@ -24,6 +24,30 @@
           "value": "肯定回答将给出一整段参数上的量子度量标量曲率随混合程度递增的性质。由定理 8.1，还可推出 Petz 关于 Bogoliubov–Kubo–Mori 度量标量曲率的单调性猜想。"
         }
       },
+      "review": {
+        "boundary_cases": "Both p endpoints and zero eigenvalues lie outside the quantified domain. Repeated eigenvalues, equal spectra and n = 1 are included. The k = 0 condition compares two empty sums.",
+        "correspondence": {
+          "conclusion": "At the same p and n, the scalar curvature at the more mixed state is greater than or equal to the scalar curvature at the other state.",
+          "correspondence": "Descending tuples of positive eigenvalues summing to one cover the state space by the spectral theorem and diagonal realization. The kernel is rewritten by divided differences, and the scalar curvature is evaluated from the same spectral formula.",
+          "definitions": "Definitions 2.3 and 2.5–2.8 identify the states and order. Definitions 6.1–6.2 specify the normalized metric, with scalar curvature in equation (5.1) and Theorem 5.3.",
+          "hypotheses": "Use one positive ε, parameters strictly between 1 and 1 + ε, positive sizes, and two positive-definite Hermitian trace-one states of equal size ordered by spectral mixing.",
+          "reviewer": "site-review-qpY7ByK878czdd-fVuDo5VUp6xzEJXBUvCSryDb_rxA",
+          "scope": "The target covers Conjecture 8.1 in its full dimension and parameter range. The BKM endpoint is Conjecture 8.2, and the single-map pullbacks are Conjectures 4.1–4.2.",
+          "source_statement": "Conjecture 8.1 on page 14 asserts the existence of ε > 0 for which scalar curvature is Schur-increasing for every WYD(p) with 1 < p < 1 + ε."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses real powers, derivatives, logarithms and finite sums. The interpretation uses the spectral theorem, equation (5.1) and Theorems 5.2–5.3 of the cited paper.",
+        "domains": "The interval parameter is real, matrix sizes are positive natural numbers, and each admissible spectrum is a descending Fin n tuple of positive real numbers summing to one.",
+        "evidence": {
+          "audit_sha256": "a91b34bd03cd2f0bd73ab83198a58444f00b0f10ecbbbbcfdb5df1423073cbc6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "77050882d122b1b664637f6ce1db7156fc160e3f8972e72f4f3effe7b1dab649"
+        },
+        "nonvacuity": "Take p = 1 + ε/2 for any ε > 0 and use uniform positive spectra in every size. In size two, (1/2,1/2) is more mixed than (3/4,1/4), so the premise can hold for unequal spectra.",
+        "preparer": "site-publication-553e9f96325abbff5d72dad3020c6a72b3be68c4",
+        "reviewer": "site-review-qpY7ByK878czdd-fVuDo5VUp6xzEJXBUvCSryDb_rxA",
+        "source_sha256": "72a3ff9310b7a2b0f845f51abbcb2ab7fb24bcdc0f687401969c18a239c3407a",
+        "target_digest": "6b603c9dbd6b298820d04b41941967162acd44ddeb038ea17fdb7afd3a8241e3"
+      },
       "source": {
         "authors": [
           "Paolo Gibilisco",
@@ -35,7 +59,7 @@
         "revision": "553e9f96325abbff5d72dad3020c6a72b3be68c4",
         "sha256": "72a3ff9310b7a2b0f845f51abbcb2ab7fb24bcdc0f687401969c18a239c3407a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6b603c9dbd6b298820d04b41941967162acd44ddeb038ea17fdb7afd3a8241e3"
     }
   }
