@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The strict bounds exclude p = 1 and p = 1 + ε. The target includes size one, where the trace-one space contains only the scalar state 1.",
+      "clause": "uniform-parameter-and-dimensions",
+      "conclusion": "The same ε must work for every p in its open interval and in every dimension. The inner comparison is made at that p and size.",
+      "definitions": "The metric in §5 is a family indexed by matrix size, and Definition 6.2 selects that family for a fixed WYD parameter.",
+      "dependencies": "Conjecture 8.1 supplies the quantifier over p. The family definition in §5 on page 12 supplies its dimension convention.",
+      "hypotheses": "The Lean conditions 0 < ε, 1 < p, p < 1 + ε, and 0 < n encode the stated open interval and every positive matrix size.",
+      "nonvacuity": "For every ε > 0, p = 1 + ε/2 lies in the tested interval. Positive-dimensional density spectra exist, including the uniform spectrum in each size.",
+      "quantifiers": "The existential binder for real ε precedes the universal real parameter p and the universal positive matrix size n. Both state spectra lie inside all three binders.",
+      "scope_and_credit": "Paolo Gibilisco and Tommaso Isola pose this assertion in Conjecture 8.1 on page 14 of arXiv:math-ph/0407007v2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues and equal states are included. Zero eigenvalues lie on the boundary of the state manifold and fail the required positivity.",
+      "clause": "density-spectra",
+      "conclusion": "Every admissible tuple is realized by its diagonal matrix, and Theorem 5.3 evaluates curvature from that spectrum. This covers all states in the source domain.",
+      "definitions": "Positive-definite complex Hermitian matrices have positive real eigenvalues. Antitone gives their descending order, and the sum of eigenvalues is the trace.",
+      "dependencies": "Definitions 2.3 and 2.5–2.6 specify the state space, multiplicities and spectral mixing. Theorem 5.3 gives the spectral dependence of curvature.",
+      "hypotheses": "The assumptions are strict positivity at each eigenvalue and total sum one, with n positive and an antitone listing for each state.",
+      "nonvacuity": "The uniform tuple with entries 1/n is admissible for every positive size. For n ≥ 2 there are also nonuniform admissible tuples.",
+      "quantifiers": "The same Fin n represents both spectra. Positivity applies to each index and the trace condition sums over every index.",
+      "scope_and_credit": "The domain is the entire complex trace-one positive-definite manifold of Gibilisco and Isola, represented using descending spectra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The k = 0 condition compares two empty sums. At n = 1 there are no nonempty proper prefixes, and the two spectra both consist of 1.",
+      "clause": "mixing-order",
+      "conclusion": "The premise identifies the first spectrum as at least as mixed as the second. This is the antecedent of the Schur-increasing comparison.",
+      "definitions": "For x the spectrum of ρ and y the spectrum of σ, firstIndices.sum x ≤ firstIndices.sum y is the paper’s more-mixed relation on descending spectra.",
+      "dependencies": "Definition 2.3 supplies the decreasing partial sums. Definition 2.6 applies the same relation to the eigenvalues of Hermitian matrices.",
+      "hypotheses": "Both spectra are antitone and normalized. Their full sums equal one, as required by the equality at length n in Definition 2.3.",
+      "nonvacuity": "The relation is reflexive and also compares distinct spectra, for instance the sorted tuples (1/2, 1/2) and (3/4, 1/4) in size two.",
+      "quantifiers": "Lean compares all natural k < n. For k ≥ 1 it sums exactly the k entries whose zero-based indices are below k.",
+      "scope_and_credit": "The order and its orientation follow Gibilisco and Isola’s definitions. The term more mixed has that fixed meaning throughout the bilingual text.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = y the divided differences are derivatives, giving c_p(x,x) = x^(a+b−2) = 1/x. This agrees with f_p(1) = 1.",
+      "clause": "wyd-normalization",
+      "conclusion": "The expression gibiliscoIsola81Kernel is the Chentsov–Morotzova kernel of the normalized WYD metric selected by Definition 6.2.",
+      "definitions": "Writing a = 1/p and b = 1 − a gives the conjugate exponent and factor ab in f_p. Substitution of t = x/y into 1/(y f_p(t)) gives the product of the two power divided differences divided by ab.",
+      "dependencies": "Example 3.2 gives the conjugate exponent. The kernel in §5 and Definition 6.1 give the formula, and Theorem 6.1 gives operator monotonicity in the required p range.",
+      "hypotheses": "The premise p > 1 gives a and b in (0,1). Powers and derivatives are evaluated at positive x and y, and ab is positive.",
+      "nonvacuity": "Both power functions increase strictly on the positive half-line and have positive derivatives there, so the divided differences and the kernel are positive on the used domain.",
+      "quantifiers": "For each admissible p the normalized function is defined on every positive argument. Its kernel is evaluated on positive pairs.",
+      "scope_and_credit": "Definitions 6.1–6.2 specify the paired WYD metric. The single-map α-geometries of Conjectures 4.1–4.2 address different metrics.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For h1, kernel symmetry and c(z,z) = 1/z give numerator zero on x = z and y = z. The nested divided differences extend those quotients by derivatives. The quotients in h2 and h3 also use derivatives at coincident nodes, and h4 uses the two log derivatives.",
+      "clause": "metric-and-spectral-curvature",
+      "conclusion": "Theorem 5.3 takes the triple sum of h, subtracts the all-diagonal sum, and adds (n² − 1)(n² − 2)/4 for trace one. Fin n preserves multiplicities in both sums.",
+      "definitions": "Theorem 5.2 applies the kernel to commuting left and right multiplication and takes the trace pairing. In equation (5.1) Lean takes the derivative of log c in its first argument at z and combines the stated terms as h1 − h2/2 + 2h3 − h4.",
+      "dependencies": "Theorem 5.2 gives the metric, equation (5.1) defines the curvature terms with removable coincidences, and Theorem 5.3 supplies the trace-one expression.",
+      "hypotheses": "The metric acts on trace-zero Hermitian tangent vectors. Curvature is evaluated on trace-one states with positive eigenvalues, giving positive kernel factors in the denominators.",
+      "nonvacuity": "The uniform spectrum uses every coincidence branch at positive arguments. Distinct positive eigenvalues use the same expression with ordinary divided differences wherever their arguments differ.",
+      "quantifiers": "The curvature formula is evaluated for each permitted p and each spectrum. One sum ranges over ordered index triples and one over individual indices.",
+      "scope_and_credit": "Gibilisco and Isola state the curvature formula as Theorem 5.3 and credit J. Dittmann in reference [12]. That result identifies the curvature in the conjecture’s comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison is weak. Identical spectra have equal curvature, and for n = 1 there is only one admissible spectrum.",
+      "clause": "curvature-inequality",
+      "conclusion": "With x the spectrum of ρ and y that of σ, the Lean curvature of y ≤ curvature of x is the displayed curvature of ρ ≥ curvature of σ.",
+      "definitions": "Definition 2.8 calls a function Schur-increasing when its value at a more mixed state is at least its value at the other state.",
+      "dependencies": "Definition 2.8 fixes the inequality direction. Equation (5.1) and Theorem 5.3 identify the exact scalar curvature being compared.",
+      "hypotheses": "The hypotheses in Lean are a positive ε, p in the open interval, positive n, two valid spectra and the oriented mixing premise.",
+      "nonvacuity": "Unequal states with the indicated mixing relation exist in size two, so in that size the comparison imposes a genuine condition on scalar curvature.",
+      "quantifiers": "The comparison covers every pair of admissible spectra at the same parameter p and positive size n, when the mixing premise holds.",
+      "scope_and_credit": "Conjecture 8.1 asserts these interval inequalities. Theorem 8.1 derives the separate Petz BKM endpoint conjecture, and Theorem 7.2 treats constant curvature for WY at p = 2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "77050882d122b1b664637f6ce1db7156fc160e3f8972e72f4f3effe7b1dab649",
+  "repository": "lean4human/L4H-20261209-171918-7615-GibiliscoIsolaWYDScalarCurvature81",
+  "reviewer_operation": "site-review-qpY7ByK878czdd-fVuDo5VUp6xzEJXBUvCSryDb_rxA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README statement and assumptions account for the complete Conjecture 8.1 in arXiv:math-ph/0407007v2. The Lean proposition preserves the single ε, the open parameter interval and every positive size. Definitions 2.3 and 2.5–2.8 justify the state and mixing conditions. Definitions 6.1–6.2 and Theorems 5.2–5.3 identify the kernel and scalar curvature including multiplicities, coincidences, and the trace-one correction. The final comparison is weak and places the greater curvature at the more mixed state. The BKM endpoint and the single-map α-geometries have separate source coordinates.",
+  "source_digest": "72a3ff9310b7a2b0f845f51abbcb2ab7fb24bcdc0f687401969c18a239c3407a",
+  "target_id": "proposition"
+}

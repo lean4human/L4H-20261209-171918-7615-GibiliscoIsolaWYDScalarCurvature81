@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist $\\varepsilon>0$ such that for every real $p$ with $1<p<1+\\varepsilon$ and every positive integer $n$, the scalar curvature of the Wigner–Yanase–Dyson metric $\\operatorname{WYD}(p)$ on $\\mathcal{D}_n^1$ is Schur-increasing?",
+      "id": "uniform-parameter-and-dimensions",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ ε : ℝ, 0 < ε ∧\n    ∀ p : ℝ, 1 < p → p < 1 + ε →\n      ∀ n : ℕ, 0 < n → ∀ x y : Fin n → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The space $\\mathcal{D}_n^1$ consists of positive-definite complex Hermitian $n\\times n$ matrices of trace one. Order the eigenvalues $\\lambda_1(\\rho)\\geq\\cdots\\geq\\lambda_n(\\rho)$ with multiplicities.",
+      "id": "density-spectra",
+      "lean_fragment": "def gibiliscoIsola81DensitySpectrum {n : ℕ} (spectrum : Fin n → ℝ) : Prop :=\n  Antitone spectrum ∧ (∀ i : Fin n, 0 < spectrum i) ∧ (∑ i, spectrum i) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The relation “$\\rho$ is more mixed than $\\sigma$” means that $\\sum_{i=1}^k\\lambda_i(\\rho)\\leq\\sum_{i=1}^k\\lambda_i(\\sigma)$ for every $1\\leq k<n$. The full sums equal one.",
+      "id": "mixing-order",
+      "lean_fragment": "def gibiliscoIsola81MoreMixed {n : ℕ} (x y : Fin n → ℝ) : Prop :=\n  ∀ k : ℕ, k < n →\n    let firstIndices := Finset.univ.filter (fun i : Fin n => i.val < k)\n    firstIndices.sum x ≤ firstIndices.sum y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $p>1$, set $a=1/p$ and $b=1-a$. The metric $\\operatorname{WYD}(p)$ is associated to the normalized operator-monotone function\n$$\nf_p(t)=ab\\,\\frac{(t-1)^2}{(t^a-1)(t^b-1)}\\quad(t>0,\\ t\\ne 1),\\qquad f_p(1)=1.\n$$",
+      "id": "wyd-normalization",
+      "lean_fragment": "noncomputable def gibiliscoIsola81DivDiff (f : ℝ → ℝ) (x y : ℝ) : ℝ :=\n  if x = y then deriv f x else (f x - f y) / (x - y)\n\n/-- The kernel c_f for the WYD(p) metric of Definition 6.2 on positive arguments. -/\nnoncomputable def gibiliscoIsola81Kernel (p x y : ℝ) : ℝ :=\n  let a : ℝ := 1 / p\n  let b : ℝ := 1 - a\n  (gibiliscoIsola81DivDiff (fun t => Real.rpow t a) x y *\n    gibiliscoIsola81DivDiff (fun t => Real.rpow t b) x y) / (a * b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its kernel is $c_p(x,y)=1/(y f_p(x/y))$ for $x,y>0$. The metric is $g_{p,\\rho}(A,B)=\\operatorname{Tr}\\bigl(A\\,c_p(L_\\rho,R_\\rho)(B)\\bigr)$ on traceless Hermitian tangent vectors, where $L_\\rho$ and $R_\\rho$ are left and right multiplication by $\\rho$.",
+      "id": "metric-and-spectral-curvature",
+      "lean_fragment": "noncomputable def gibiliscoIsola81CurvatureTerm (p x y z : ℝ) : ℝ :=\n  let c := gibiliscoIsola81Kernel p\n  let logPartial := fun t : ℝ => deriv (fun s => Real.log (c s t)) z\n  -- The numerator vanishes when either variable is z, so take both divided differences.\n  let h1 :=\n    gibiliscoIsola81DivDiff\n      (fun u =>\n        gibiliscoIsola81DivDiff (fun v => c u v - z * c u z * c v z) y z) x z /\n      (c x z * c y z)\n  let h2 :=\n    (gibiliscoIsola81DivDiff (fun t => c t z) x y) ^ 2 /\n      (c x y * c x z * c y z)\n  let h3 := z * gibiliscoIsola81DivDiff logPartial x y\n  let h4 := z * logPartial x * logPartial y\n  h1 - h2 / 2 + 2 * h3 - h4\n\n/-- The trace-one curvature in Theorem 5.3, summing over indices with multiplicity. -/\nnoncomputable def gibiliscoIsola81ScalarCurvature {n : ℕ} (p : ℝ)\n    (spectrum : Fin n → ℝ) : ℝ :=\n  (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,\n    gibiliscoIsola81CurvatureTerm p (spectrum i) (spectrum j) (spectrum k)) -\n  (∑ i : Fin n, gibiliscoIsola81CurvatureTerm p (spectrum i) (spectrum i) (spectrum i)) +\n  (((n : ℝ) ^ 2 - 1) * ((n : ℝ) ^ 2 - 2)) / 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the authors' convention, if $\\rho,\\sigma\\in\\mathcal{D}_n^1$ and $\\rho$ is more mixed than $\\sigma$, then\n$$\n\\operatorname{Scal}_{p,n}(\\rho)\\geq\\operatorname{Scal}_{p,n}(\\sigma).\n$$",
+      "id": "curvature-inequality",
+      "lean_fragment": "      ∀ n : ℕ, 0 < n → ∀ x y : Fin n → ℝ,\n        gibiliscoIsola81DensitySpectrum x → gibiliscoIsola81DensitySpectrum y →\n        gibiliscoIsola81MoreMixed x y →\n        gibiliscoIsola81ScalarCurvature p y ≤ gibiliscoIsola81ScalarCurvature p x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-553e9f96325abbff5d72dad3020c6a72b3be68c4",
+  "reading": {
+    "en": {
+      "contribution": "Prove the existence of one positive ε for all parameters in the open interval and all positive matrix sizes, or disprove that quantified statement.",
+      "credit": "Paolo Gibilisco and Tommaso Isola state Conjecture 8.1 in arXiv:math-ph/0407007v2, p. 14. Their Theorem 5.3 credits J. Dittmann for the scalar curvature formula.",
+      "motivation": "Monotonicity of scalar curvature under mixing on an interval of WYD metrics would imply the Petz conjecture for the BKM metric by the limit in Theorem 8.1.",
+      "statement": "Does there exist $\\varepsilon>0$ such that for every real $p$ with $1<p<1+\\varepsilon$ and every positive integer $n$, the scalar curvature of the Wigner–Yanase–Dyson metric $\\operatorname{WYD}(p)$ on $\\mathcal{D}_n^1$ is Schur-increasing? In the authors' convention, if $\\rho,\\sigma\\in\\mathcal{D}_n^1$ and $\\rho$ is more mixed than $\\sigma$, then\n$$\n\\operatorname{Scal}_{p,n}(\\rho)\\geq\\operatorname{Scal}_{p,n}(\\sigma).\n$$",
+      "title": "Gibilisco–Isola Conjecture 8.1 on Wigner–Yanase–Dyson scalar curvature"
+    },
+    "zh": {
+      "contribution": "证明存在同一个正实数 ε，使相应开区间内每个参数和每个正整数矩阵阶数均满足题设曲率不等式，或否证这一存在命题。",
+      "credit": "Paolo Gibilisco 与 Tommaso Isola 在 arXiv:math-ph/0407007v2 第 14 页提出猜想 8.1。两位作者在定理 5.3 将所用标量曲率公式归于 J. Dittmann。",
+      "motivation": "若一整段 Wigner–Yanase–Dyson 度量的标量曲率均随混合程度递增，则可由定理 8.1 的极限论证推出 Petz 关于 BKM 度量的猜想。",
+      "statement": "是否存在 $\\varepsilon>0$，使得对每个满足 $1<p<1+\\varepsilon$ 的实数 $p$ 和每个正整数 $n$，$\\mathcal{D}_n^1$ 上的 Wigner–Yanase–Dyson 度量 $\\operatorname{WYD}(p)$ 的标量曲率都是 Schur 递增的？按原作者的约定，若 $\\rho,\\sigma\\in\\mathcal{D}_n^1$ 且 $\\rho$ 比 $\\sigma$ 更混合，则\n$$\n\\operatorname{Scal}_{p,n}(\\rho)\\geq\\operatorname{Scal}_{p,n}(\\sigma).\n$$",
+      "title": "Wigner–Yanase–Dyson 度量的标量曲率单调性（Gibilisco–Isola 猜想 8.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171918-7615-GibiliscoIsolaWYDScalarCurvature81",
+  "review_scope": {
+    "boundary_cases": "Both p endpoints and zero eigenvalues lie outside the quantified domain. Repeated eigenvalues, equal spectra and n = 1 are included. The k = 0 condition compares two empty sums.",
+    "correspondence": {
+      "conclusion": "At the same p and n, the scalar curvature at the more mixed state is greater than or equal to the scalar curvature at the other state.",
+      "correspondence": "Descending tuples of positive eigenvalues summing to one cover the state space by the spectral theorem and diagonal realization. The kernel is rewritten by divided differences, and the scalar curvature is evaluated from the same spectral formula.",
+      "definitions": "Definitions 2.3 and 2.5–2.8 identify the states and order. Definitions 6.1–6.2 specify the normalized metric, with scalar curvature in equation (5.1) and Theorem 5.3.",
+      "hypotheses": "Use one positive ε, parameters strictly between 1 and 1 + ε, positive sizes, and two positive-definite Hermitian trace-one states of equal size ordered by spectral mixing.",
+      "reviewer": "site-review-qpY7ByK878czdd-fVuDo5VUp6xzEJXBUvCSryDb_rxA",
+      "scope": "The target covers Conjecture 8.1 in its full dimension and parameter range. The BKM endpoint is Conjecture 8.2, and the single-map pullbacks are Conjectures 4.1–4.2.",
+      "source_statement": "Conjecture 8.1 on page 14 asserts the existence of ε > 0 for which scalar curvature is Schur-increasing for every WYD(p) with 1 < p < 1 + ε."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses real powers, derivatives, logarithms and finite sums. The interpretation uses the spectral theorem, equation (5.1) and Theorems 5.2–5.3 of the cited paper.",
+    "domains": "The interval parameter is real, matrix sizes are positive natural numbers, and each admissible spectrum is a descending Fin n tuple of positive real numbers summing to one.",
+    "nonvacuity": "Take p = 1 + ε/2 for any ε > 0 and use uniform positive spectra in every size. In size two, (1/2,1/2) is more mixed than (3/4,1/4), so the premise can hold for unequal spectra.",
+    "preparer": "site-publication-553e9f96325abbff5d72dad3020c6a72b3be68c4",
+    "reviewer": "site-review-qpY7ByK878czdd-fVuDo5VUp6xzEJXBUvCSryDb_rxA",
+    "source_sha256": "72a3ff9310b7a2b0f845f51abbcb2ab7fb24bcdc0f687401969c18a239c3407a",
+    "target_digest": "6b603c9dbd6b298820d04b41941967162acd44ddeb038ea17fdb7afd3a8241e3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paolo Gibilisco",
+      "Tommaso Isola"
+    ],
+    "locator": "arXiv:math-ph/0407007v2, §8, Conjecture 8.1, printed and PDF p. 14.",
+    "path": "README.md",
+    "prior_credit": "Gibilisco and Isola pose Conjecture 8.1 and prove its implication to the Petz conjecture in Theorem 8.1. They cite the constant curvature of the Wigner–Yanase metric at $p=2$ in Theorem 7.2 and present two numerical plots for two-by-two states in §8.1. The existence of the required interval is left open in this version.",
+    "revision": "553e9f96325abbff5d72dad3020c6a72b3be68c4",
+    "sha256": "72a3ff9310b7a2b0f845f51abbcb2ab7fb24bcdc0f687401969c18a239c3407a"
+  },
+  "source_digest": "72a3ff9310b7a2b0f845f51abbcb2ab7fb24bcdc0f687401969c18a239c3407a",
+  "sources": {
+    "README.md": {
+      "sha256": "72a3ff9310b7a2b0f845f51abbcb2ab7fb24bcdc0f687401969c18a239c3407a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- First divided difference, with its derivative value at coincident arguments. -/\nnoncomputable def gibiliscoIsola81DivDiff (f : ℝ → ℝ) (x y : ℝ) : ℝ :=\n  if x = y then deriv f x else (f x - f y) / (x - y)\n\n/-- The kernel c_f for the WYD(p) metric of Definition 6.2 on positive arguments. -/\nnoncomputable def gibiliscoIsola81Kernel (p x y : ℝ) : ℝ :=\n  let a : ℝ := 1 / p\n  let b : ℝ := 1 - a\n  (gibiliscoIsola81DivDiff (fun t => Real.rpow t a) x y *\n    gibiliscoIsola81DivDiff (fun t => Real.rpow t b) x y) / (a * b)\n\n/-- The function h in (5.1), including the removable coincidences. -/\nnoncomputable def gibiliscoIsola81CurvatureTerm (p x y z : ℝ) : ℝ :=\n  let c := gibiliscoIsola81Kernel p\n  let logPartial := fun t : ℝ => deriv (fun s => Real.log (c s t)) z\n  -- The numerator vanishes when either variable is z, so take both divided differences.\n  let h1 :=\n    gibiliscoIsola81DivDiff\n      (fun u =>\n        gibiliscoIsola81DivDiff (fun v => c u v - z * c u z * c v z) y z) x z /\n      (c x z * c y z)\n  let h2 :=\n    (gibiliscoIsola81DivDiff (fun t => c t z) x y) ^ 2 /\n      (c x y * c x z * c y z)\n  let h3 := z * gibiliscoIsola81DivDiff logPartial x y\n  let h4 := z * logPartial x * logPartial y\n  h1 - h2 / 2 + 2 * h3 - h4\n\n/-- The trace-one curvature in Theorem 5.3, summing over indices with multiplicity. -/\nnoncomputable def gibiliscoIsola81ScalarCurvature {n : ℕ} (p : ℝ)\n    (spectrum : Fin n → ℝ) : ℝ :=\n  (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,\n    gibiliscoIsola81CurvatureTerm p (spectrum i) (spectrum j) (spectrum k)) -\n  (∑ i : Fin n, gibiliscoIsola81CurvatureTerm p (spectrum i) (spectrum i) (spectrum i)) +\n  (((n : ℝ) ^ 2 - 1) * ((n : ℝ) ^ 2 - 2)) / 4\n\n/-- A decreasingly ordered spectrum of a positive-definite trace-one matrix. -/\ndef gibiliscoIsola81DensitySpectrum {n : ℕ} (spectrum : Fin n → ℝ) : Prop :=\n  Antitone spectrum ∧ (∀ i : Fin n, 0 < spectrum i) ∧ (∑ i, spectrum i) = 1\n\n/-- The paper's mixing relation for two density spectra in decreasing order. -/\ndef gibiliscoIsola81MoreMixed {n : ℕ} (x y : Fin n → ℝ) : Prop :=\n  ∀ k : ℕ, k < n →\n    let firstIndices := Finset.univ.filter (fun i : Fin n => i.val < k)\n    firstIndices.sum x ≤ firstIndices.sum y\n\n/-- Gibilisco and Isola, arXiv:math-ph/0407007v2, Conjecture 8.1. -/\ndef wishpool_target_prop : Prop :=\n  ∃ ε : ℝ, 0 < ε ∧\n    ∀ p : ℝ, 1 < p → p < 1 + ε →\n      ∀ n : ℕ, 0 < n → ∀ x y : Fin n → ℝ,\n        gibiliscoIsola81DensitySpectrum x → gibiliscoIsola81DensitySpectrum y →\n        gibiliscoIsola81MoreMixed x y →\n        gibiliscoIsola81ScalarCurvature p y ≤ gibiliscoIsola81ScalarCurvature p x\n",
+    "state": "preparing",
+    "target_digest": "6b603c9dbd6b298820d04b41941967162acd44ddeb038ea17fdb7afd3a8241e3"
+  },
+  "target_id": "proposition"
+}
