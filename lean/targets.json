@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171918-7615-GibiliscoIsolaWYDScalarCurvature81",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist $\\varepsilon>0$ such that for every real $p$ with $1<p<1+\\varepsilon$ and every positive integer $n$, the scalar curvature of the Wigner–Yanase–Dyson metric $\\operatorname{WYD}(p)$ on $\\mathcal{D}_n^1$ is Schur-increasing? In the authors' convention, if $\\rho,\\sigma\\in\\mathcal{D}_n^1$ and $\\rho$ is more mixed than $\\sigma$, then\n$$\n\\operatorname{Scal}_{p,n}(\\rho)\\geq\\operatorname{Scal}_{p,n}(\\sigma).\n$$",
+          "title": "Gibilisco–Isola Conjecture 8.1 on Wigner–Yanase–Dyson scalar curvature",
+          "value": "A positive answer gives monotonicity of scalar curvature under mixing for a parameter interval of quantum metrics. Theorem 8.1 shows that it also establishes Petz's conjectured monotonicity for the Bogoliubov–Kubo–Mori metric."
+        },
+        "zh": {
+          "statement": "是否存在 $\\varepsilon>0$，使得对每个满足 $1<p<1+\\varepsilon$ 的实数 $p$ 和每个正整数 $n$，$\\mathcal{D}_n^1$ 上的 Wigner–Yanase–Dyson 度量 $\\operatorname{WYD}(p)$ 的标量曲率都是 Schur 递增的？按原作者的约定，若 $\\rho,\\sigma\\in\\mathcal{D}_n^1$ 且 $\\rho$ 比 $\\sigma$ 更混合，则\n$$\n\\operatorname{Scal}_{p,n}(\\rho)\\geq\\operatorname{Scal}_{p,n}(\\sigma).\n$$",
+          "title": "Wigner–Yanase–Dyson 度量的标量曲率单调性（Gibilisco–Isola 猜想 8.1）",
+          "value": "肯定回答将给出一整段参数上的量子度量标量曲率随混合程度递增的性质。由定理 8.1，还可推出 Petz 关于 Bogoliubov–Kubo–Mori 度量标量曲率的单调性猜想。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paolo Gibilisco",
+          "Tommaso Isola"
+        ],
+        "locator": "arXiv:math-ph/0407007v2, §8, Conjecture 8.1, printed and PDF p. 14.",
+        "path": "README.md",
+        "prior_credit": "Gibilisco and Isola pose Conjecture 8.1 and prove its implication to the Petz conjecture in Theorem 8.1. They cite the constant curvature of the Wigner–Yanase metric at $p=2$ in Theorem 7.2 and present two numerical plots for two-by-two states in §8.1. The existence of the required interval is left open in this version.",
+        "revision": "553e9f96325abbff5d72dad3020c6a72b3be68c4",
+        "sha256": "72a3ff9310b7a2b0f845f51abbcb2ab7fb24bcdc0f687401969c18a239c3407a"
+      },
+      "state": "preparing",
+      "target_digest": "6b603c9dbd6b298820d04b41941967162acd44ddeb038ea17fdb7afd3a8241e3"
+    }
+  }
 }
